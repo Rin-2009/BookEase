@@ -1,0 +1,185 @@
+/* BookEase — minimal custom styles (no media queries — responsive via Bootstrap) */
+
+:root {
+  --primary: #4a8fd4;
+  --primary-dark: #3a7bc0;
+  --accent: #f4a261;
+  --accent-hover: #e8934f;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+/* Bootstrap overrides */
+.text-primary {
+  color: var(--primary) !important;
+}
+.bg-primary {
+  background-color: var(--primary) !important;
+}
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+.bg-primary-subtle {
+  background-color: #e8f2fb !important;
+}
+.border-primary {
+  border-color: var(--primary) !important;
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-accent:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+.bg-accent {
+  background-color: var(--accent) !important;
+}
+
+/* Hero */
+.hero-section {
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    #6baee8 50%,
+    #8ec5f0 100%
+  );
+}
+.hero-card {
+  border-radius: 1rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+.hero-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.hero-pill {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 0.75rem;
+  backdrop-filter: blur(4px);
+}
+
+/* Cards */
+.service-card,
+.booking-form-card,
+.stat-card {
+  border-radius: 1rem;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.service-card {
+  box-shadow: 0 4px 20px rgba(74, 143, 212, 0.08);
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(74, 143, 212, 0.18);
+}
+.service-card.active {
+  outline: 2px solid var(--primary);
+  box-shadow: 0 12px 32px rgba(74, 143, 212, 0.22);
+}
+.service-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #e8f2fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.why-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #e8f2fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.stat-card {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Time slots */
+.time-slot {
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.time-slot:hover:not(.disabled) {
+  transform: scale(1.04);
+}
+.time-slot.active {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+}
+.time-slot.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* Booking cards */
+.booking-item {
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.25s ease;
+}
+.booking-item:hover {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+}
+.booking-item.past-booking {
+  opacity: 0.75;
+}
+.booking-item .status-badge {
+  font-size: 0.7rem;
+}
+
+/* Next appointment bar */
+.next-appt-bar {
+  background: #fff;
+  border-bottom: 1px solid #e9ecef;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.countdown-badge {
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.cancel-details {
+  border-left: 3px solid var(--primary);
+}
+
+.modal-icon {
+  font-size: 3.5rem;
+}

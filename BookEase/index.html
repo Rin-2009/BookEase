@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BookEase — Smart Appointment Booking</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="#">
+          <i class="bi bi-calendar-check me-2"></i>BookEase
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul
+            class="navbar-nav ms-lg-auto align-items-lg-center gap-lg-2 text-center text-lg-start py-3 py-lg-0"
+          >
+            <li class="nav-item">
+              <a class="nav-link py-2" href="#services">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link py-2" href="#why-us">Why Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link py-2" href="#booking">Book</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link py-2" href="#my-bookings">My Bookings</a>
+            </li>
+            <li class="nav-item mt-2 mt-lg-0">
+              <a
+                class="btn btn-primary btn-sm px-4 w-100 w-lg-auto"
+                href="#booking"
+                >Book Now</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Navbar spacer (Bootstrap responsive padding) -->
+    <div class="pt-4 pt-md-5" aria-hidden="true"></div>
+
+    <!-- Next appointment countdown bar (shown by JavaScript) -->
+    <div
+      id="nextAppointmentBar"
+      class="next-appt-bar d-none"
+      aria-live="polite"
+    >
+      <div
+        class="container d-flex flex-wrap align-items-center justify-content-between gap-2 py-2 px-3"
+      >
+        <div class="small">
+          <i class="bi bi-alarm text-primary me-1"></i>
+          <strong>Next:</strong>
+          <span id="nextApptText" class="text-muted"></span>
+        </div>
+        <span class="countdown-badge badge bg-primary" id="countdownTimer"
+          >--</span
+        >
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section
+      class="hero-section d-flex align-items-center py-5 py-md-0 min-vh-75"
+    >
+      <div class="container px-3 px-sm-4">
+        <div class="row align-items-center g-4 g-lg-0">
+          <div
+            class="col-12 col-md-10 col-lg-7 text-center text-md-start mx-auto mx-md-0"
+          >
+            <span class="badge bg-white text-primary mb-3 px-3 py-2"
+              >Smart Scheduling Made Simple</span
+            >
+            <h1 class="display-5 fw-bold text-white mb-3">
+              Book Your Appointment in Minutes
+            </h1>
+            <p class="lead text-white-50 mb-4">
+              Whether you need a clinic visit, salon session, or private lesson
+              — pick a service, choose your time, and you're all set.
+            </p>
+            <a
+              href="#booking"
+              class="btn btn-accent btn-lg px-4 w-100 w-sm-auto"
+            >
+              <i class="bi bi-calendar-plus me-2"></i>Book Now
+            </a>
+            <!-- Mobile & tablet quick features -->
+            <div class="row g-2 mt-4 d-lg-none">
+              <div class="col-4">
+                <div class="hero-pill text-white text-center p-2">
+                  <i class="bi bi-clock-history d-block mb-1"></i>
+                  <small>Fast</small>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="hero-pill text-white text-center p-2">
+                  <i class="bi bi-shield-check d-block mb-1"></i>
+                  <small>Secure</small>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="hero-pill text-white text-center p-2">
+                  <i class="bi bi-phone d-block mb-1"></i>
+                  <small>Mobile</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 d-none d-lg-block text-center">
+            <div class="hero-card bg-white p-4 text-start">
+              <div class="d-flex align-items-center mb-3">
+                <div class="hero-icon bg-primary-subtle text-primary">
+                  <i class="bi bi-clock-history"></i>
+                </div>
+                <div class="ms-3">
+                  <h6 class="mb-0 fw-semibold">Fast & Easy</h6>
+                  <small class="text-muted">Book in under 2 minutes</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <div class="hero-icon bg-primary-subtle text-primary">
+                  <i class="bi bi-shield-check"></i>
+                </div>
+                <div class="ms-3">
+                  <h6 class="mb-0 fw-semibold">No Double Bookings</h6>
+                  <small class="text-muted">Smart slot protection</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center">
+                <div class="hero-icon bg-primary-subtle text-primary">
+                  <i class="bi bi-phone"></i>
+                </div>
+                <div class="ms-3">
+                  <h6 class="mb-0 fw-semibold">Fully Responsive</h6>
+                  <small class="text-muted">Works on any device</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-4 py-md-5 py-lg-5 bg-light">
+      <div class="container py-3 py-md-4">
+        <div class="text-center mb-4 mb-md-5">
+          <h2 class="fs-3 fs-md-2 fw-bold">Our Services</h2>
+          <p class="text-muted mx-auto px-2 px-sm-0 col-12 col-md-10 col-lg-8">
+            Choose from our most popular offerings. Select a service when
+            booking below.
+          </p>
+        </div>
+        <div class="row g-3 g-md-4">
+          <div class="col-12 col-sm-6 col-md-6 col-lg-3">
+            <div
+              class="card service-card h-100 border-0 text-center p-3 p-md-4"
+              data-service="General Consultation"
+            >
+              <div class="service-icon mx-auto mb-3 text-primary">
+                <i class="bi bi-heart-pulse"></i>
+              </div>
+              <h5 class="fw-semibold">General Consultation</h5>
+              <p class="text-muted small mb-3">
+                Professional health check-ups and expert medical advice.
+              </p>
+              <span class="badge bg-primary-subtle text-primary"
+                >30 min · $45</span
+              >
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6 col-lg-3">
+            <div
+              class="card service-card h-100 border-0 text-center p-3 p-md-4"
+              data-service="Hair Styling"
+            >
+              <div class="service-icon mx-auto mb-3 text-primary">
+                <i class="bi bi-scissors"></i>
+              </div>
+              <h5 class="fw-semibold">Hair Styling</h5>
+              <p class="text-muted small mb-3">
+                Cuts, coloring, and styling tailored to your look.
+              </p>
+              <span class="badge bg-primary-subtle text-primary"
+                >60 min · $65</span
+              >
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6 col-lg-3">
+            <div
+              class="card service-card h-100 border-0 text-center p-3 p-md-4"
+              data-service="Private Lesson"
+            >
+              <div class="service-icon mx-auto mb-3 text-primary">
+                <i class="bi bi-book"></i>
+              </div>
+              <h5 class="fw-semibold">Private Lesson</h5>
+              <p class="text-muted small mb-3">
+                One-on-one tutoring customized to your learning goals.
+              </p>
+              <span class="badge bg-primary-subtle text-primary"
+                >45 min · $55</span
+              >
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6 col-lg-3">
+            <div
+              class="card service-card h-100 border-0 text-center p-3 p-md-4"
+              data-service="Wellness Session"
+            >
+              <div class="service-icon mx-auto mb-3 text-primary">
+                <i class="bi bi-flower1"></i>
+              </div>
+              <h5 class="fw-semibold">Wellness Session</h5>
+              <p class="text-muted small mb-3">
+                Relaxing massage and mindfulness for body and mind.
+              </p>
+              <span class="badge bg-primary-subtle text-primary"
+                >50 min · $70</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="py-4 py-md-5 py-lg-5">
+      <div class="container py-3 py-md-4">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-12 col-md-6 col-lg-6 text-center text-md-start">
+            <h2 class="fs-3 fs-md-2 fw-bold mb-3 mb-md-4">
+              Why Choose BookEase?
+            </h2>
+            <div
+              class="d-flex mb-4 justify-content-center justify-content-md-start text-start"
+            >
+              <div class="why-icon flex-shrink-0 text-primary">
+                <i class="bi bi-lightning-charge-fill"></i>
+              </div>
+              <div class="ms-3">
+                <h5 class="fw-semibold">Instant Booking</h5>
+                <p class="text-muted mb-0">
+                  No phone calls or waiting — reserve your slot online anytime.
+                </p>
+              </div>
+            </div>
+            <div
+              class="d-flex mb-4 justify-content-center justify-content-md-start text-start"
+            >
+              <div class="why-icon flex-shrink-0 text-primary">
+                <i class="bi bi-calendar2-check-fill"></i>
+              </div>
+              <div class="ms-3">
+                <h5 class="fw-semibold">Real-Time Availability</h5>
+                <p class="text-muted mb-0">
+                  See open time slots instantly and avoid scheduling conflicts.
+                </p>
+              </div>
+            </div>
+            <div
+              class="d-flex mb-4 justify-content-center justify-content-md-start text-start"
+            >
+              <div class="why-icon flex-shrink-0 text-primary">
+                <i class="bi bi-person-check-fill"></i>
+              </div>
+              <div class="ms-3">
+                <h5 class="fw-semibold">Expert Professionals</h5>
+                <p class="text-muted mb-0">
+                  Every appointment is handled by certified, experienced staff.
+                </p>
+              </div>
+            </div>
+            <div
+              class="d-flex justify-content-center justify-content-md-start text-start"
+            >
+              <div class="why-icon flex-shrink-0 text-primary">
+                <i class="bi bi-arrow-repeat"></i>
+              </div>
+              <div class="ms-3">
+                <h5 class="fw-semibold">Easy Management</h5>
+                <p class="text-muted mb-0">
+                  View and cancel your bookings anytime from one place.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-6">
+            <div class="row g-2 g-sm-3">
+              <div class="col-6">
+                <div
+                  class="stat-card bg-primary text-white text-center p-3 p-md-4"
+                >
+                  <h2 class="fs-3 fs-md-2 fw-bold mb-0">2k+</h2>
+                  <small>Happy Clients</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-card bg-white border text-center p-3 p-md-4">
+                  <h2 class="fs-3 fs-md-2 fw-bold text-primary mb-0">4.9</h2>
+                  <small class="text-muted">Average Rating</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-card bg-white border text-center p-3 p-md-4">
+                  <h2 class="fs-3 fs-md-2 fw-bold text-primary mb-0">15+</h2>
+                  <small class="text-muted">Expert Staff</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div
+                  class="stat-card bg-accent text-white text-center p-3 p-md-4"
+                >
+                  <h2 class="fs-3 fs-md-2 fw-bold mb-0">24/7</h2>
+                  <small>Online Booking</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="booking" class="py-4 py-md-5 py-lg-5 bg-light">
+      <div class="container py-3 py-md-4">
+        <div class="text-center mb-4 mb-md-5">
+          <h2 class="fs-3 fs-md-2 fw-bold">Book an Appointment</h2>
+          <p class="text-muted px-2 px-sm-0">
+            Fill in your details and pick an available time slot.
+          </p>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+            <div
+              class="card border-0 shadow-sm booking-form-card p-3 p-sm-4 p-md-5"
+            >
+              <!-- Quick rebook hint (filled by JavaScript) -->
+              <div
+                id="quickRebookAlert"
+                class="alert alert-info d-none py-2 small mb-3"
+                role="alert"
+              >
+                <i class="bi bi-arrow-repeat me-1"></i>
+                <span id="quickRebookText"></span>
+                <button
+                  type="button"
+                  class="btn-close btn-close-sm float-end"
+                  id="dismissRebook"
+                  aria-label="Dismiss"
+                ></button>
+              </div>
+              <form id="bookingForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-12 col-sm-6 col-md-6">
+                    <label for="fullName" class="form-label fw-semibold"
+                      >Full Name</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="fullName"
+                      placeholder="John Doe"
+                      required
+                    />
+                    <div class="invalid-feedback">
+                      Please enter your full name.
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-6">
+                    <label for="email" class="form-label fw-semibold"
+                      >Email</label
+                    >
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="email"
+                      placeholder="john@example.com"
+                      required
+                    />
+                    <div class="invalid-feedback">
+                      Please enter a valid email.
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-6">
+                    <label for="phone" class="form-label fw-semibold"
+                      >Phone</label
+                    >
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="phone"
+                      placeholder="+1 555 000 0000"
+                      required
+                    />
+                    <div class="invalid-feedback">
+                      Please enter your phone number.
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-6">
+                    <label for="serviceSelect" class="form-label fw-semibold"
+                      >Service</label
+                    >
+                    <select class="form-select" id="serviceSelect" required>
+                      <option value="" selected disabled>
+                        Choose a service
+                      </option>
+                      <option value="General Consultation">
+                        General Consultation
+                      </option>
+                      <option value="Hair Styling">Hair Styling</option>
+                      <option value="Private Lesson">Private Lesson</option>
+                      <option value="Wellness Session">Wellness Session</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a service.</div>
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-6">
+                    <label for="bookingDate" class="form-label fw-semibold"
+                      >Date</label
+                    >
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="bookingDate"
+                      required
+                    />
+                    <div class="invalid-feedback">Please select a date.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label fw-semibold"
+                      >Available Time Slots</label
+                    >
+                    <p class="text-muted small mb-2" id="slotHint">
+                      Select a date to see available times.
+                    </p>
+                    <div id="timeSlots" class="row g-2"></div>
+                    <input type="hidden" id="selectedTime" required />
+                    <div class="text-danger small mt-1 d-none" id="timeError">
+                      Please select a time slot.
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <label for="notes" class="form-label fw-semibold"
+                      >Notes
+                      <span class="text-muted fw-normal"
+                        >(optional)</span
+                      ></label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="notes"
+                      rows="3"
+                      placeholder="Any special requests..."
+                    ></textarea>
+                  </div>
+                  <div class="col-12 text-center mt-2">
+                    <button
+                      type="submit"
+                      class="btn btn-primary btn-lg px-4 px-md-5 w-100 w-sm-auto"
+                    >
+                      <i class="bi bi-check-circle me-2"></i>Confirm Booking
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Bookings -->
+    <section id="my-bookings" class="py-4 py-md-5 py-lg-5">
+      <div class="container py-3 py-md-4">
+        <div class="text-center mb-4 mb-md-5">
+          <h2 class="fs-3 fs-md-2 fw-bold">My Bookings</h2>
+          <p class="text-muted">View and manage your upcoming appointments.</p>
+        </div>
+
+        <!-- Booking stats & filters (JavaScript) -->
+        <div id="bookingsToolbar" class="d-none mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-6 col-sm-3">
+              <div class="card border-0 rounded-3 shadow-sm text-center p-3">
+                <div class="fw-bold text-primary fs-4" id="statTotal">0</div>
+                <small class="text-muted">Total</small>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="card border-0 rounded-3 shadow-sm text-center p-3">
+                <div class="fw-bold text-success fs-4" id="statUpcoming">0</div>
+                <small class="text-muted">Upcoming</small>
+              </div>
+            </div>
+            <div class="col-12 col-sm-3">
+              <label
+                for="filterStatus"
+                class="form-label small fw-semibold mb-1"
+                >Filter</label
+              >
+              <select class="form-select form-select-sm" id="filterStatus">
+                <option value="all">All bookings</option>
+                <option value="upcoming">Upcoming only</option>
+                <option value="past">Past only</option>
+              </select>
+            </div>
+            <div class="col-12 col-sm-3">
+              <label
+                for="filterService"
+                class="form-label small fw-semibold mb-1"
+                >Service</label
+              >
+              <select class="form-select form-select-sm" id="filterService">
+                <option value="all">All services</option>
+                <option value="General Consultation">
+                  General Consultation
+                </option>
+                <option value="Hair Styling">Hair Styling</option>
+                <option value="Private Lesson">Private Lesson</option>
+                <option value="Wellness Session">Wellness Session</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="bookingsList" class="row g-3 g-md-4"></div>
+        <div id="emptyBookings" class="text-center py-5 d-none">
+          <i class="bi bi-calendar-x display-4 text-muted"></i>
+          <p class="text-muted mt-3 mb-0">
+            No bookings yet. <a href="#booking">Book your first appointment!</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 py-md-5">
+      <div class="container px-3 px-sm-4">
+        <div class="row g-4 text-center text-sm-start">
+          <div class="col-12 col-sm-6 col-md-4">
+            <h5 class="fw-bold mb-3">
+              <i class="bi bi-calendar-check me-2"></i>BookEase
+            </h5>
+            <p class="text-white-50 small">
+              Smart appointment booking for clinics, salons, and private
+              teachers. Simple, fast, and reliable.
+            </p>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4">
+            <h6 class="fw-semibold mb-3">Quick Links</h6>
+            <ul class="list-unstyled small">
+              <li class="mb-2">
+                <a href="#services" class="text-white-50 text-decoration-none"
+                  >Services</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#why-us" class="text-white-50 text-decoration-none"
+                  >Why Us</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#booking" class="text-white-50 text-decoration-none"
+                  >Book Now</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#my-bookings"
+                  class="text-white-50 text-decoration-none"
+                  >My Bookings</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-12 col-sm-12 col-md-4">
+            <h6 class="fw-semibold mb-3">Contact</h6>
+            <ul class="list-unstyled small text-white-50">
+              <li class="mb-2">
+                <i class="bi bi-geo-alt me-2"></i>123 Main Street, City
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-envelope me-2"></i>hello@bookease.com
+              </li>
+              <li><i class="bi bi-telephone me-2"></i>+1 (555) 123-4567</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="border-secondary my-4" />
+        <p class="text-center text-white-50 small mb-0">
+          &copy; 2026 BookEase. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Cancel Booking Modal -->
+    <div
+      class="modal fade"
+      id="cancelModal"
+      tabindex="-1"
+      aria-labelledby="cancelModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered mx-3 mx-sm-auto">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-body text-center p-4 p-md-5">
+            <div class="modal-icon text-danger mb-3">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+            <h4 class="fw-bold mb-2" id="cancelModalLabel">
+              Cancel this booking?
+            </h4>
+            <p class="text-muted mb-3">
+              This action cannot be undone. Your time slot will become available
+              again.
+            </p>
+            <div
+              class="cancel-details bg-light rounded-3 p-3 mb-4 text-start small"
+              id="cancelDetails"
+            ></div>
+            <div
+              class="d-flex flex-column flex-sm-row gap-2 justify-content-center"
+            >
+              <button
+                type="button"
+                class="btn btn-outline-secondary px-4"
+                data-bs-dismiss="modal"
+              >
+                <i class="bi bi-arrow-left me-1"></i>Keep Booking
+              </button>
+              <button
+                type="button"
+                class="btn btn-danger px-4"
+                id="confirmCancelBtn"
+              >
+                <i class="bi bi-trash me-1"></i>Yes, Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div
+      class="modal fade"
+      id="confirmModal"
+      tabindex="-1"
+      aria-labelledby="confirmModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered mx-3 mx-sm-auto">
+        <div class="modal-content border-0">
+          <div class="modal-body text-center p-3 p-sm-4 p-md-5">
+            <div class="modal-icon text-success mb-3">
+              <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <h4 class="fw-bold mb-2" id="confirmModalLabel">
+              Booking Confirmed!
+            </h4>
+            <p class="text-muted mb-4" id="confirmDetails"></p>
+            <button
+              type="button"
+              class="btn btn-primary px-4"
+              data-bs-dismiss="modal"
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div
+      class="toast-container position-fixed bottom-0 end-0 p-3"
+      id="toastContainer"
+    ></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
